@@ -223,7 +223,13 @@ public class ExternalDefinition extends ComplexDefinition {
         initContext = (Context) context.clone();
         init(def.getSuper(), def.getNameNode(), contents);
     }
-   
+
+    @Override
+    public boolean isCollection() {
+        return super.isCollection(); // || isCollectionClass(getExternalClass());
+    }
+    
+    
     Context getInitContext() {
         return initContext;
     }

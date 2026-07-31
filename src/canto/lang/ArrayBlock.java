@@ -28,7 +28,7 @@ public class ArrayBlock extends Block implements ConstructionGenerator {
         return getConstructions(context);
     }
 
-    /** Returns true if the block is non-empty or contains a dynamic element. */
+    /** Returns true if the block contains a dynamic element. */
     @Override
     public boolean isDynamic() {
         if (children.length == 0) {
@@ -37,6 +37,6 @@ public class ArrayBlock extends Block implements ConstructionGenerator {
         for (Construction c : getConstructions()) {
             if (c.isDynamic()) return true;
         }
-        return true;  // non-empty static arrays are still "present" as a body
+        return false;
     }
 }

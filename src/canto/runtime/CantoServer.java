@@ -542,7 +542,7 @@ public class CantoServer implements canto_server {
                 callback.failed(e);
             }
         } else {
-            LOG.error("Cannot respond to " + contextPath);
+            LOG.error("Cannot respond to " + pageName);
             Response.writeError(request, response, callback, 404, contextPath + " is undefined");
             callback.succeeded();
         }

@@ -58,6 +58,7 @@ public class CollectionDefinition extends ComplexDefinition {
     }
 
     /** Returns true. */
+    @Override
     public boolean isCollection() {
         return true;
     }
@@ -349,7 +350,7 @@ public class CollectionDefinition extends ComplexDefinition {
                             e.printStackTrace();
                             continue;
                         }
-                        if (element instanceof ConstructionGenerator) {
+                        if (element.isDynamic()) {
                             dynamic = true;
                             break;
                         }

@@ -88,6 +88,10 @@ public class Block extends Construction {
         return false;
     }
 
+    public boolean hasCatchBlock() {
+        return catchBlock != null;
+    }
+
     public Block getCatchBlock() {
         return catchBlock;
     }

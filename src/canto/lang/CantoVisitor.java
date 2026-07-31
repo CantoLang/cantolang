@@ -1306,9 +1306,9 @@ public class CantoVisitor extends CantoParserBaseVisitor<CantoNode> {
 
     @Override
     public CantoNode visitArgs(CantoParser.ArgsContext ctx) {
-        ConstructionList args = new ConstructionList(ctx.expression().size());
-        for (CantoParser.ExpressionContext exprCtx : ctx.expression()) {
-            args.add((Construction) exprCtx.accept(this));
+        ConstructionList args = new ConstructionList(ctx.arg().size());
+        for (CantoParser.ArgContext argCtx : ctx.arg()) {
+            args.add((Construction) argCtx.accept(this));
         }
         return args;
     }
@@ -1320,9 +1320,9 @@ public class CantoVisitor extends CantoParserBaseVisitor<CantoNode> {
             args = new ConstructionList(1);
             args.add(ConstructionList.ANY_ARG());
         } else {
-            args = new ConstructionList(ctx.expression().size());
-            for (CantoParser.ExpressionContext exprCtx : ctx.expression()) {
-                args.add((Construction) exprCtx.accept(this));
+            args = new ConstructionList(ctx.arg().size());
+            for (CantoParser.ArgContext argCtx : ctx.arg()) {
+                args.add((Construction) argCtx.accept(this));
             }
         }
         return args;
@@ -1330,10 +1330,10 @@ public class CantoVisitor extends CantoParserBaseVisitor<CantoNode> {
 
     @Override
     public CantoNode visitDynamicArgs(CantoParser.DynamicArgsContext ctx) {
-        ConstructionList args = new ConstructionList(ctx.expression().size());
+        ConstructionList args = new ConstructionList(ctx.arg().size());
         args.setDynamic(true);
-        for (CantoParser.ExpressionContext exprCtx : ctx.expression()) {
-            args.add((Construction) exprCtx.accept(this));
+        for (CantoParser.ArgContext argCtx : ctx.arg()) {
+            args.add((Construction) argCtx.accept(this));
         }
         return args;
     }

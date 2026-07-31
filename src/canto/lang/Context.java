@@ -2907,12 +2907,18 @@ public class Context {
 
     public Object construct(List<Construction> constructions) {
         Object data = null;
+        Block catchBlock = null;
         if (constructions != null) {
             StringBuffer sb = null;
             try {
                 int n = constructions.size();
                 for (int i = 0; i < n; i++) {
                     Construction object = constructions.get(i);
+                    if (object instanceof Block) {
+                        catchBlock = ((Block) object).getCatchBlock();
+                    } else {
+                        catchBlock = null;
+                    }
                         
                     if (object instanceof RedirectStatement) {
                         RedirectStatement redir = (RedirectStatement) object;
@@ -2948,7 +2954,34 @@ public class Context {
 
                         } else if (object instanceof Value) {
                             data = object;
-                        } else {
+                        } else if (catchBlock != null) {
+                            try {
+                                data = object.getData(this);
+                            } catch (Redirection r) {
+                                String location = r.getLocation();
+                                String catchIdentifier = catchBlock.getCatchIdentifier();
+                                while (catchIdentifier != null && catchIdentifier.length() > 0) {
+                                    if (catchIdentifier.equals(location)) {
+                                        data = catchBlock.getData(this);
+                                    } else {
+                                        catchBlock = catchBlock.getCatchBlock();
+                                        if (catchBlock == null) {
+                                            throw r;
+                                        }
+                                        catchIdentifier = catchBlock.getCatchIdentifier();
+                                    }
+                                }
+                                data = catchBlock.getData(this);
+
+                            } catch (Throwable t) {
+                                if (catchBlock != null && catchBlock.getCatchIdentifier() == null) {
+                                    data = catchBlock.getData(this);
+                                } else {
+                                    throw t;
+                                }
+                            }
+                        
+                        } else if (object != null) {
                             data = object.getData(this);
                         }
                 
@@ -3002,8 +3035,33 @@ public class Context {
                             if (!object.equals(NullValue.NULL_VALUE)) {
                                 str = ((Value) object).getString();
                             }
-                        } else if (object instanceof ValueGenerator) {
-                            str = ((ValueGenerator) object).getValue(this).getString();
+                        } else if (catchBlock != null) {
+                            try {
+                                str = object.getText(this);
+                            } catch (Redirection r) {
+                                String location = r.getLocation();
+                                String catchIdentifier = catchBlock.getCatchIdentifier();
+                                while (catchIdentifier != null && catchIdentifier.length() > 0) {
+                                    if (catchIdentifier.equals(location)) {
+                                        str = catchBlock.getText(this);
+                                    } else {
+                                        catchBlock = catchBlock.getCatchBlock();
+                                        if (catchBlock == null) {
+                                            throw r;
+                                        }
+                                        catchIdentifier = catchBlock.getCatchIdentifier();
+                                    }
+                                }
+                                str = catchBlock.getText(this);
+
+                            } catch (Throwable t) {
+                                if (catchBlock != null && catchBlock.getCatchIdentifier() == null) {
+                                    str = catchBlock.getText(this);
+                                } else {
+                                    throw t;
+                                }
+                            }
+                        
                         } else if (object != null) {
                             str = object.getText(this);
                         }
@@ -3028,6 +3086,7 @@ public class Context {
                     se.setTextOut(textOut);
                 }
                 throw se;
+
             }
 
             if (sb != null && data == sb) {

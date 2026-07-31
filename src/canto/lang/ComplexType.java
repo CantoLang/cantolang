@@ -313,7 +313,7 @@ public class ComplexType extends AbstractType {
             }
         } else if (len == n) { // && (dims == null || dims.size() == 0)) {  // no dimensions
             Definition def = getDefinition();
-            if (def != null && def.isCollection()) {
+            if (def != null && def instanceof CollectionDefinition) {
                 return ((CollectionDefinition) def).getElementType();
             } else {
                 return this;

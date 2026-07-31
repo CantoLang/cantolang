@@ -469,16 +469,22 @@ complexNameComponent
     : identifier (args | dynamicArgs)? (index)*
     ;
 
+arg
+    : expression
+    | unnestableTextBlock
+    | literalBlock
+    ;
+
 args
-    : LPAREN (expression (COMMA expression)*)? RPAREN
+    : LPAREN (arg (COMMA arg)*)? RPAREN
     ;    
     
 typeArgs
-    : LPAREN (any | (expression (COMMA expression)*))? RPAREN
+    : LPAREN (any | (arg (COMMA arg)*))? RPAREN
     ;    
     
 dynamicArgs
-    : LDYNAMICPAREN (expression (COMMA expression)*)? RDYNAMICPAREN
+    : LDYNAMICPAREN (arg (COMMA arg)*)? RDYNAMICPAREN
     ;    
     
 literal

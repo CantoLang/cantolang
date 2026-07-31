@@ -6,14 +6,18 @@ site test {
     dynamic command_param(request r) = r.params["command"];
 
     public page(r, s) bug_test(request r, session s) {
-        onreset [/]
-        bub = " yeah "
-
-        [| Test /]
-        if (onreset) [| Ha |]
-        [| ha |]
-        bub;
-        [/ a test |]
+        dynamic xy(xx, yy) {
+            x = xx
+            y = yy
+        }
+        init_vals_1[][] = [ ["A", "B"], ["C", "D"] ]
+        dynamic xy(vals[0], vals[1]) xy_from(vals[]) [/]
+        xy[] xy_array_builder_1 = [ xy(init_vals_1[0][0], init_vals_1[0][1]),  xy(init_vals_1[1][0], init_vals_1[1][1]) ]
+        xy_array_builder_1[0].x;
+        //for xy aa in xy_array_builder_1 {
+        //    aa.x;
+        //    aa.y;
+        //}
     }
 
     /------------------------------------------------------------------/

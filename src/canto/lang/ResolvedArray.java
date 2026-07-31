@@ -55,6 +55,8 @@ public class ResolvedArray extends ResolvedCollection {
             array = new FixedArray((Object[]) arrayData);
         } else if (arrayData instanceof List<?>) {
             array = new GrowableArray((List<?>) arrayData);
+        } else if (arrayData instanceof ArrayBlock) {
+            array = new GrowableArray(((ArrayBlock) arrayData).getConstructions(context));
         } else if (arrayData instanceof ResolvedArray) {
             array = ((ResolvedArray) arrayData).getArray();
         } else if (arrayData != null) {
