@@ -3571,6 +3571,9 @@ public class Context {
         if (collection instanceof Value) {
             collection = ((Value) collection).getData();
 
+        } else if (collection instanceof ArrayBlock) {
+            collection = ((ArrayBlock) collection).getConstructions();
+        
         } else if (collection instanceof ValueGenerator) {
             collection = ((ValueGenerator) collection).getValue(this).getData();
         }
