@@ -113,7 +113,7 @@ public class SiteLoader {
         finishedLoaders = loaders.size();
 
         // resolve references in core and mark as closed to prevent further definitions from being added
-        int unresolved = core.resolve(null);
+        int unresolved = core.resolve();
         core.setClosed(true);
         
         if (unresolved > 0) {
@@ -167,7 +167,7 @@ public class SiteLoader {
             defaultSite = core;
         } else {
             // resolve the configuration site
-            defaultSite.resolve(null);
+            defaultSite.resolve();
             defaultSite.setClosed(true);
         }
         

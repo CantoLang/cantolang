@@ -209,11 +209,13 @@ public class ResolvedInstance extends Instantiation implements Value {
         return resolutionContext;
     }
 
+    @Override
     public Object getData(Context context) throws Redirection {
         //resolutionContext.validateSize();
         return super.getData(resolutionContext, getDefinition(context));
     }
 
+    @Override
     public Object generateData(Context context, Definition def) {
         if (def == null) {
             def = getDefinition();
@@ -225,11 +227,13 @@ public class ResolvedInstance extends Instantiation implements Value {
 //        return super.generateData(resolutionContext, def);
     }
 
+    @Override
     public List<Construction> generateConstructions(Context context) throws Redirection {
         //resolutionContext.validateSize();
         return super.generateConstructions(resolutionContext);
     }
 
+    @Override
     public Definition getDefinition(Context context) {
         //resolutionContext.validateSize();
         if (def == null) {
@@ -239,10 +243,12 @@ public class ResolvedInstance extends Instantiation implements Value {
         }
     }
 
+    @Override
     public Type getType(Context context, boolean generate) {
         return super.getType(resolutionContext, generate);
     }
 
+    @Override
     public Object instantiate(Context context, Definition definition, ConstructionList args, IndexList indexes) throws Redirection {
         //resolutionContext.validateSize();
         Object data = null;
@@ -331,6 +337,7 @@ public class ResolvedInstance extends Instantiation implements Value {
         return (value == null ? null : value.getClass());
     }
     
+    @Override
     public boolean equals(Object obj) {
         if (obj != null && obj instanceof ResolvedInstance) {
             ResolvedInstance ri = (ResolvedInstance) obj;

@@ -11,9 +11,11 @@ site test {
             y = yy
         }
         init_vals_1[][] = [ ["A", "B"], ["C", "D"] ]
+        xy[] xy_array_builder_3(val_matrix[][]) = [ for v in val_matrix { xy(v[0], v[1]) } ]
         xy[] xy_array_builder_2(val_matrix[][]) = [ xy(val_matrix[0][0], val_matrix[0][1]),  xy(val_matrix[1][0], val_matrix[1][1]) ]
-        xy_array_builder_2(init_vals_1)[0].x;
-        for xy aa in xy_array_builder_2(init_vals_1) {
+
+        xy_array_builder_3(init_vals_1)[0].x;
+        for xy aa in xy_array_builder_3(init_vals_1) {
             aa.x;
             aa.y;
         }

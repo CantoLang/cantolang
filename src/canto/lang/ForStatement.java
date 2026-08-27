@@ -67,16 +67,22 @@ public class ForStatement extends Construction implements ConstructionContainer,
         return false;
     }
 
+    @Override
     protected int resolve(ParameterList outerParams) {
+        int unresolved = 0;
         ParameterList params = getParameters();
         if (outerParams == null) {
-            return body.resolve(params);
+            unresolved += vals.resolve(params);
+            unresolved += body.resolve(params);
         } else {
             ArrayList<DefParameter> newList = new ArrayList<DefParameter>(outerParams.size() + params.size());
             newList.addAll(outerParams);
             newList.addAll(params);
-            return body.resolve(new ParameterList(newList));
+            ParameterList newParams = new ParameterList(newList);
+            unresolved += vals.resolve(params);
+            unresolved += body.resolve(newParams);
         }
+        return unresolved;
     }
     
     public ParameterList getParameters() {
@@ -332,6 +338,16 @@ public class ForStatement extends Construction implements ConstructionContainer,
         
         }
 
+        @Override
+        protected int resolve(ParameterList params) {
+            int unresolved = super.resolve(params);
+            if (next != null) {
+                unresolved += next.resolve(params);
+            }
+
+            return unresolved;
+        }    
+            
         /** Returns <code>false</code> */
         public boolean isPrimitive() {
             return false;

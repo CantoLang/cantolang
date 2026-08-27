@@ -209,7 +209,7 @@ public class Core extends Site {
         while (it.hasNext()) {
             Site site = it.next();
             if (!site.isClosed()) {
-                site.resolve(null);
+                site.resolve();
                 site.setClosed(true);
             }
         }

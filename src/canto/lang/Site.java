@@ -82,8 +82,15 @@ public class Site extends ComplexDefinition {
         return defTable;
     }
     
+    /** Resolve all references in this site and return the number of unresolved
+     *  references.
+     */
+    public int resolve() {
+        return resolve(null);
+    }
+        
     public boolean isClosed() {
-        return closed = false;
+        return closed;
     }
     
     public void setClosed(boolean closed) {

@@ -120,7 +120,7 @@ abstract public class CantoNode implements Cloneable {
         }
     }
     
-    /** Resolve ant references in this node and its children, and return
+    /** Resolve all references in this node and its children, and return
      *  the number of unresolved references.
      */
     protected int resolve(ParameterList forParams) {

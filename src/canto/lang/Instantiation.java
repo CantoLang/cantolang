@@ -299,10 +299,8 @@ public class Instantiation extends Construction implements ValueGenerator /*, Co
         }
     }
 
-    /** Collect all information that can determined apart from any context, including a
-     *  non-overridable definition, if it exists, and whether or not this is a reference
-     *  to a parameter or the child of a parameter. Return 0 if successfully resolved,
-     *  else 1.
+    /** Resolve this instantiation and any children it may have, and return
+     *  the number of unresolved references.
      */
     @SuppressWarnings("unchecked")
     public int resolve(ParameterList forParamDef) {
